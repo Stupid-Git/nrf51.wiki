@@ -1,7 +1,7 @@
-Custom Side Bar  
-Link
-* dddd  
-1. aaa
-2.
-3.
-4. 
+## [[Home]]
+
+## [[Supported platforms|RIOT-Platforms]]
+
+* [[Family: ARM]]
+ * [[Board: Airfy Beacon]]
+ * [[Board: Arduino Due]]
