@@ -2,6 +2,6 @@
 
 ## [[Advertising|https://github.com/Stupid-Git/nrf51/wiki/Advertising]]
 
-* [[Family: ARM]]
- * [[Board: Airfy Beacon]]
- * [[Board: Arduino Due]]
+* [[Advertising]]
+ * [[Advertising#181-flags]]
+ * [[Advertising#182-XXX]]
