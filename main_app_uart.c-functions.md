@@ -57,7 +57,7 @@ void **ble_evt_dispatch**(ble_evt_t * p_ble_evt)
      on_disconnect(p_nus, p_ble_evt); -> Handle Number = INVALID  
   * BLE_GATTS_EVT_WRITE: on_write(p_nus, p_ble_evt);
     * -> handle==cccd_handle -> p_nus->is_notification_enabled set
-    * -> handle==value_handle -> p_nus->data_handler(... data out uart )
+    * -> handle==value_handle -> p_nus->data_handler(... data out uart ) **nus_data_handler**  
 
  *   on_ble_evt(p_ble_evt);  
   * BLE_GAP_EVT_CONNECTED:  
