@@ -51,45 +51,35 @@ void **ble_evt_dispatch**(ble_evt_t * p_ble_evt)
   * BLE_GAP_EVT_CONN_PARAM_UPDATE: on_conn_params_update(p_ble_evt);
 
  *   ble_nus_on_ble_evt(&m_nus, p_ble_evt);
-  * BLE_GAP_EVT_CONNECTED: on_connect(p_nus, p_ble_evt); -> Set Handle Number
-  * BLE_GAP_EVT_DISCONNECTED: on_disconnect(p_nus, p_ble_evt); -> Handle Number = INVALID
+  * BLE_GAP_EVT_CONNECTED:  
+     on_connect(p_nus, p_ble_evt); -> Set Handle Number  
+  * BLE_GAP_EVT_DISCONNECTED:  
+     on_disconnect(p_nus, p_ble_evt); -> Handle Number = INVALID  
   * BLE_GATTS_EVT_WRITE: on_write(p_nus, p_ble_evt);
     * -> handle==cccd_handle -> p_nus->is_notification_enabled set
     * -> handle==value_handle -> p_nus->data_handler(... data out uart )
 
  *   on_ble_evt(p_ble_evt);  
-  * BLE_GAP_EVT_CONNECTED:
-            err_code = bsp_indication_set(BSP_INDICATE_CONNECTED);
-            APP_ERROR_CHECK(err_code);
+  * BLE_GAP_EVT_CONNECTED:  
+            bsp_indication_set(BSP_INDICATE_CONNECTED);
             m_conn_handle = p_ble_evt->evt.gap_evt.conn_handle;
-            break;
             
-  * BLE_GAP_EVT_DISCONNECTED:
-            err_code = bsp_indication_set(BSP_INDICATE_IDLE);
-            APP_ERROR_CHECK(err_code);
-            m_conn_handle = BLE_CONN_HANDLE_INVALID;
-            advertising_start();
-            break;
+  * BLE_GAP_EVT_DISCONNECTED:  
+            bsp_indication_set(BSP_INDICATE_IDLE);  
+            m_conn_handle = BLE_CONN_HANDLE_INVALID;  
+            advertising_start();  
             
-  * BLE_GAP_EVT_SEC_PARAMS_REQUEST:
-            s_sec_keyset.keys_periph.p_enc_key = NULL;
-            err_code = sd_ble_gap_sec_params_reply(m_conn_handle, 
-                                                   BLE_GAP_SEC_STATUS_SUCCESS, 
-                                                   &m_sec_params,
-                                                   &s_sec_keyset);
-            APP_ERROR_CHECK(err_code);
-            break;
+  * BLE_GAP_EVT_SEC_PARAMS_REQUEST:  
+            s_sec_keyset.keys_periph.p_enc_key = NULL;  
+            sd_ble_gap_sec_params_reply(m_conn_handle, BLE_GAP_SEC_STATUS_SUCCESS, &m_sec_params, &s_sec_keyset);  
             
-  * BLE_GATTS_EVT_SYS_ATTR_MISSING:
-            err_code = sd_ble_gatts_sys_attr_set(m_conn_handle, NULL, 0, 0);
-            APP_ERROR_CHECK(err_code);
-            break;
+  * BLE_GATTS_EVT_SYS_ATTR_MISSING:  
+            sd_ble_gatts_sys_attr_set(m_conn_handle, NULL, 0, 0);  
 
-  * BLE_GAP_EVT_AUTH_STATUS:
-            // TODO: Adoptation to s110v8.0.0, is this needed anymore ?
-            break;
+  * BLE_GAP_EVT_AUTH_STATUS:  
+            // TODO: Adoptation to s110v8.0.0, is this needed anymore ?  
             
-  * BLE_GAP_EVT_SEC_INFO_REQUEST:
+  * BLE_GAP_EVT_SEC_INFO_REQUEST:  
             if (s_sec_keyset.keys_periph.p_enc_key != NULL)
             {
                 p_enc_info = &s_sec_keyset.keys_periph.p_enc_key->enc_info;
@@ -104,19 +94,15 @@ void **ble_evt_dispatch**(ble_evt_t * p_ble_evt)
             }
             break;
 
-  * BLE_GAP_EVT_TIMEOUT:
-            if (p_ble_evt->evt.gap_evt.params.timeout.src == BLE_GAP_TIMEOUT_SRC_ADVERTISING)
-            { 
-                err_code = bsp_indication_set(BSP_INDICATE_IDLE);
-                APP_ERROR_CHECK(err_code);
-                // Configure buttons with sense level low as wakeup source.
-                err_code = bsp_buttons_enable(1 << WAKEUP_BUTTON_ID);
-                APP_ERROR_CHECK(err_code);
-                // Go to system-off mode (this function will not return; wakeup will cause a reset).
-                err_code = sd_power_system_off();    
-                APP_ERROR_CHECK(err_code);
+  * BLE_GAP_EVT_TIMEOUT:  
+            if (p_ble_evt->evt.gap_evt.params.timeout.src == BLE_GAP_TIMEOUT_SRC_ADVERTISING)  
+            {   
+                bsp_indication_set(BSP_INDICATE_IDLE);  
+                // Configure buttons with sense level low as wakeup source.  
+                bsp_buttons_enable(1 << WAKEUP_BUTTON_ID);  
+                // Go to system-off mode (this function will not return; wakeup will cause a reset).  
+                sd_power_system_off();    
             }
-            break
 
 
 [END]
